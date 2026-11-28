@@ -1,0 +1,12 @@
+{
+  "produtos": [
+    {
+      "id": 1,
+      "nome": "Teclado Mecânico RGB",
+      "categoria": "Periféricos",
+      "preco": 250.0,
+      "quantidadeEstoque": 12,
+      "ativo": true
+    }
+  ]
+}

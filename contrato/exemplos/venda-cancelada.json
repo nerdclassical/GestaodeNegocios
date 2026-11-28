@@ -1,0 +1,8 @@
+{
+  "venda": {
+    "id": 1,
+    "status": "CANCELADA",
+    "motivoCancelamento": "Desistência do cliente no balcão",
+    "valorTotal": 680.0
+  }
+}

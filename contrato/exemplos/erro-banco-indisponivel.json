@@ -1,0 +1,4 @@
+{
+  "erro": "banco_indisponivel",
+  "mensagem": "O serviço não conseguiu acessar o banco de dados no momento."
+}

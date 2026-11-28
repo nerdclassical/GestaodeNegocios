@@ -1,0 +1,21 @@
+{
+  "venda": {
+    "id": 1,
+    "dataHora": "2026-11-27T11:30:00-03:00",
+    "operadorResponsavel": "operador.vendas",
+    "nomeCliente": "Consumidor Final",
+    "status": "CONFIRMADA",
+    "subtotalBruto": 680.0,
+    "valorDesconto": 0.0,
+    "valorTotal": 680.0,
+    "itens": [
+      {
+        "produtoId": 1,
+        "nomeProduto": "Teclado Mecânico RGB",
+        "quantidade": 2,
+        "precoUnitario": 250.0,
+        "subtotal": 500.0
+      }
+    ]
+  }
+}

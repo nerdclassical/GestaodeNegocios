@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Venda — Gestão de Negócios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/dashboard}">Gestão de Negócios</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/dashboard}">Dashboard</a>
+            <a class="nav-link" th:href="@{/produtos}">Produtos</a>
+            <a class="nav-link active" th:href="@{/vendas/nova}">Nova Venda (PDV)</a>
+            <a class="nav-link" th:href="@{/vendas/historico}">Histórico</a>
+            <a class="nav-link text-warning" th:href="@{/logout}">Sair (<span th:text="${operador}"></span>)</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Registrar Venda à Vista (HU-02 / UC-01)</h2>
+        <span class="badge bg-info text-dark fs-6">Estado: RASCUNHO</span>
+    </div>
+
+    <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
+    <div th:if="${erro}" class="alert alert-danger fw-semibold" th:text="${erro}"></div>
+
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">1. Adicionar Item ao Carrinho</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/vendas/carrinho/adicionar}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Produto Ativo</label>
+                            <select name="produtoId" class="form-select" required>
+                                <option th:each="p : ${produtosAtivos}" th:value="${p.id}"
+                                        th:text="'#' + ${p.id} + ' — ' + ${p.nome} + ' (R$ ' + ${#numbers.formatDecimal(p.preco, 1, 'POINT', 2, 'COMMA')} + ' | Estoque: ' + ${p.quantidadeEstoque} + ')'">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Quantidade</label>
+                            <input type="number" name="quantidade" class="form-control" value="1" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-outline-primary w-100">+ Adicionar ao Carrinho</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">2. Carrinho Atual (RN-01 e RN-02)</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table mb-0 align-middle">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Produto</th>
+                            <th>Qtd</th>
+                            <th>Unitário</th>
+                            <th>Subtotal</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:if="${#lists.isEmpty(carrinho)}">
+                            <td colspan="5" class="text-center text-muted py-4">Nenhum item no carrinho.</td>
+                        </tr>
+                        <tr th:each="item : ${carrinho}">
+                            <td th:text="${item.nomeProduto}"></td>
+                            <td th:text="${item.quantidade}"></td>
+                            <td th:text="'R$ ' + ${#numbers.formatDecimal(item.precoUnitario, 1, 'POINT', 2, 'COMMA')}"></td>
+                            <td class="fw-bold" th:text="'R$ ' + ${#numbers.formatDecimal(item.subtotal, 1, 'POINT', 2, 'COMMA')}"></td>
+                            <td>
+                                <form th:action="@{/vendas/carrinho/remover/{id}(id=${item.produtoId})}" method="post">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                        <tfoot class="table-light">
+                        <tr>
+                            <th colspan="3" class="text-end fs-5">Total da Venda:</th>
+                            <th colspan="2" class="fs-5 text-success"
+                                th:text="'R$ ' + ${#numbers.formatDecimal(totalCarrinho, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</th>
+                        </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="card-footer bg-white p-3">
+                    <form th:action="@{/vendas/confirmar}" method="post" class="mb-2">
+                        <div class="mb-3">
+                            <label class="form-label">Nome do Cliente (Opcional — HU-05)</label>
+                            <input type="text" name="nomeCliente" class="form-control" value="Consumidor Final">
+                        </div>
+                        <button type="submit" class="btn btn-success btn-lg w-100">Confirmar Venda à Vista (RN-04)</button>
+                    </form>
+                    <form th:action="@{/vendas/carrinho/limpar}" method="post">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm w-100">Descartar Rascunho</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

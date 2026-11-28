@@ -1,0 +1,25 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IDE / IntelliJ / Eclipse / VSCode ###
+.idea/
+*.iws
+*.iml
+*.ipr
+.settings/
+.classpath
+.project
+.vscode/
+
+### Ambiente e Segredos (Risco R5) ###
+.env
+*.env
+application-local.properties
+application-prod.properties
+
+### Sistema Operacional ###
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,31 @@
+name: CI — Build, Testes e Cobertura (Cap. 12)
+
+on:
+  push:
+    branches: [ "main", "feat/**", "fix/**", "refactor/**" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21 LTS
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Compilar, Executar Suíte (Unidade, Contrato, Segurança, Saúde) e Gerar Cobertura JaCoCo
+        run: mvn -B clean test jacoco:report
+
+      - name: Publicar Relatório de Cobertura JaCoCo como Artefato
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jacoco-coverage-report
+          path: target/site/jacoco/
